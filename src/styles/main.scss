@@ -1,0 +1,119 @@
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    /* header | main | footer */
+    min-height: 100dvh;
+}
+
+/* Prevent CLS for header & footer */
+header,
+footer {
+    max-width: 100rem;
+    margin-inline: auto;
+    contain: content;
+    content-visibility: auto;
+}
+
+/* Reserve space so CLS won’t happen */
+header {
+    min-height: 80px;
+    /* expected header height */
+    contain-intrinsic-size: 80px;
+    grid-row: 1;
+}
+
+footer {
+    min-height: 120px;
+    /* adjust to your expected footer height */
+    contain-intrinsic-size: 120px;
+    grid-row: 3;
+}
+
+/* Main content: take up available space */
+main {
+    contain: content;
+    content-visibility: auto;
+    /* If you know typical height, you can add: */
+    contain-intrinsic-size: auto 1400px;
+    grid-row: 2;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium',
+        'Nimbus Sans Narrow', sans-serif-condensed, sans-serif;
+    font-weight: normal;
+}
+
+p,
+a,
+li,
+small,
+label {
+    font-family: ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa,
+        Manjari, 'Arial Rounded MT', 'Arial Rounded MT Bold',
+        Calibri, source-sans-pro, sans-serif;
+    font-weight: 400;
+}
+
+
+#latest-card-container {
+    &.height {
+        min-height: 422px;
+    }
+}
+
+#list-container {
+    .card-body {
+        p {
+            position: relative;
+            max-height: 200px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                background: linear-gradient(to bottom, transparent 50%, #fff 100%);
+                pointer-events: none;
+            }
+        }
+    }
+}
+
+img {
+    &#logo {
+        aspect-ratio: 16 / 3;
+    }
+}
+
+.paginationjs {
+    justify-content: center;
+}
+
+.offcanvas {
+    &.show {
+        content-visibility: auto;
+        contain-intrinsic-size: 911px 400px;
+    }
+}

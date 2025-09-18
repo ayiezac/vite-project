@@ -1,0 +1,7 @@
+// @layer reset, base, tokens, recipes, utilities;
+@import "bootstrap/scss/bootstrap";
+@import "the-new-css-reset/css/reset.css";
+@import "./custom-reset.scss";
+@import "./main.scss";
+@import "./paginationts.scss";
+// @import './font.scss';

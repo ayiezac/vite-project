@@ -1,0 +1,37 @@
+/* italic */
+@font-face {
+  font-family: 'Josefin Sans';
+  font-style: italic;
+  font-weight: normal;
+  font-display: swap;
+  src: url('/fonts/JosefinSans-Regular.woff2') format('woff2'),
+    url('/fonts/JosefinSans-Regular.woff') format('woff');
+}
+
+/* normal */
+@font-face {
+  font-family: 'Josefin Sans';
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: url('/fonts/JosefinSans-Regular.woff2') format('woff2'),
+    url('/fonts/JosefinSans-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Quicksand';
+  src: url('/fonts/Quicksand-Regular.woff2') format('woff2'),
+    url('/fonts/Quicksand-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fallback fonts';
+  src: local('BlinkMacSystemFont'), local('Segoe UI'), local('Helvetica Neue'),
+      local('Arial'), local('Noto Sans');
+  ascent-override: 92.7734375%;
+  descent-override: 24.4140625%;
+  line-gap-override: 0%;
+}
